@@ -10,6 +10,11 @@
 -- stored so the database can read inside it": the whole problem and the
 -- whole answer fit in one column each, no matter their shape.
 
+-- Row-level security, same idea as the guestbook: with it on and no
+-- policies, nobody can touch the table. Your site connects with the
+-- publishable key (the visitor badge), so the policies below grant exactly
+-- what the service needs: anyone may read (your /reasoning page is public),
+-- and anyone may write (your API route saves each answer as it happens).
 create table public.reasoning_latest (
   type text primary key,
   problem jsonb not null,
@@ -17,11 +22,6 @@ create table public.reasoning_latest (
   updated_at timestamptz not null default now()
 );
 
--- Row-level security, same idea as the guestbook: with it on and no
--- policies, nobody can touch the table. Your site connects with the
--- publishable key (the visitor badge), so the policies below grant exactly
--- what the service needs: anyone may read (your /reasoning page is public),
--- and anyone may write (your API route saves each answer as it happens).
 alter table public.reasoning_latest enable row level security;
 
 create policy "anyone can read" on public.reasoning_latest
@@ -30,3 +30,5 @@ create policy "anyone can insert" on public.reasoning_latest
   for insert with check (true);
 create policy "anyone can update" on public.reasoning_latest
   for update using (true);
+
+grant select, insert, update on public.reasoning_latest to anon;
