@@ -45,10 +45,12 @@ export default async function ReasoningPage() {
         Lane 2 · live decision service
       </p>
       <h1 className="mt-3 text-4xl font-bold">My Reasoning &amp; Uncertainty Service</h1>
-      {/* TODO(yours): one sentence, your words, on what this service does. */}
       <p className="mt-4 max-w-prose text-muted">
-        Below is the most recent problem my API solved, for each of the three problem types it
-        speaks. Every number on this page comes from the same live data my API answered with.
+        This service solves logic and probability problems and shows how it got each answer.
+      </p>
+      <p className="mt-2 max-w-prose text-muted">
+        Below is the last problem my API solved for each type. All the numbers come from my
+        API&apos;s real answers.
       </p>
 
       {/* ── Latest syllogism audit ─────────────────────────────────────── */}
@@ -73,13 +75,10 @@ export default async function ReasoningPage() {
                 <span className="text-muted"> ({syllogism.answer.fallacy})</span>
               )}
             </p>
-            {/* TODO(yours): rewrite this explanation so it sounds like you (Station 2.1). */}
             <p className="mt-2 max-w-prose text-sm text-muted">
-              How the service decided: it ignores the story and reads only the shape of
-              the argument. The rule promises that the if-part brings the then-part, so
-              only two observations prove anything: the if-part being true, or the
-              then-part being false. Every other shape proves nothing, no matter how
-              believable the story feels.
+              How I decided: I only look at the logic, not the story. &ldquo;If A, then
+              B&rdquo; proves something in just two cases: A happened, or B didn&apos;t.
+              Anything else proves nothing.
             </p>
           </div>
         ) : (
@@ -107,8 +106,11 @@ export default async function ReasoningPage() {
                 {Number(plausibility.answer.posterior).toFixed(3)}
               </strong>
             </p>
-            {/* TODO(yours): one sentence a manager could read, e.g. what this
-                posterior means for the flagged case (Station 2.3). */}
+            <p className="mt-2 max-w-prose text-sm text-muted">
+              Out of 100 flagged cases, about{" "}
+              {Math.round(Number(plausibility.answer.posterior) * 100)} are real. The rest are
+              false alarms.
+            </p>
           </div>
         ) : (
           <p className="mt-3 text-muted">No plausibility probe yet.</p>
@@ -139,8 +141,12 @@ export default async function ReasoningPage() {
                 {Number(bernoulli.answer.probabilityStatement).toFixed(2)}
               </span>
             </p>
-            {/* TODO(yours): one sentence on what the expected payoff does and
-                does not promise (Station 2.4). */}
+            <p className="mt-2 max-w-prose text-sm text-muted">
+              {Number(bernoulli.answer.expectedValue).toFixed(2)} is the average payoff over
+              many tries. One try pays either{" "}
+              {Number(bernoulli.problem.payoffs?.onSuccess).toFixed(2)} or{" "}
+              {Number(bernoulli.problem.payoffs?.onFailure).toFixed(2)}, not the average.
+            </p>
           </div>
         ) : (
           <p className="mt-3 text-muted">No Bernoulli probe yet.</p>
