@@ -77,16 +77,17 @@ export default async function SimulatorPage() {
       </section>
 
       <section className="mt-10">
-        <h2 className="text-2xl font-bold">How every stake turned out</h2>
+        <h2 className="text-2xl font-bold">
+          Stake {stakePct}% each year: typical investor ends highest
+        </h2>
         <CandidateOutcomes
           candidates={candidates}
           buyIn={Number(problem.buyIn)}
           recommended={Number(answer.recommendedFraction)}
         />
         <p className="mt-3 max-w-prose text-muted">
-          The biggest stake is not best for the typical investor: it wins big on lucky runs but
-          loses hard on unlucky ones, so the median path ends lower. A moderate stake grows more
-          steadily, which is why its typical result sits farther to the right.
+          Bigger stakes stretch both ways: a few paths win big, and the typical path ends lower.
+          Stake {stakePct}% keeps the typical result farthest to the right.
         </p>
       </section>
 

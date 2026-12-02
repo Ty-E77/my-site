@@ -29,15 +29,15 @@ export const profile = {
    * how classmates find something to say hello about.
    */
   funFacts: [
-    "I love to game and my favorite game right now is Valorant!",
-    "I love chick-fil-a!!!",
-    "I love to run!!",
-    "My favoirte TV show of all time is Game of Thrones!!"
+    "I game a lot, and Valorant is my main game right now.",
+    "Chick-fil-A is my go-to food stop.",
+    "I run to clear my head between classes and projects.",
+    "Game of Thrones is still my favorite show.",
   ],
 
   /** One decision you're proud of, in a sentence. */
   decisionImProudOf:
-    "I am proud that I chose to do the 4 + 1 program at the University of Delaware and that I will be graduating in May 2027.",
+    "Choosing Delaware's 4+1 program: I will finish my master's in May 2027 without losing a year.",
 
   /**
    * Your photo. Replace public/photo.svg with a real photo of you
@@ -60,7 +60,7 @@ export const profile = {
    * A short bio for your home page: two or three sentences, written like
    * a person, not a resume. What are you studying? What do you care about?
    */
-  bio: "I am a Business Analytics graduate student at the University of Delaware with a strong passion for data and problem-solving. I aspire to become a data analyst, using data-driven insights to help businesses make informed decisions. I enjoy learning new things, developing new skills, and continuously challenging myself to grow both personally and professionally.",
+  bio: "I'm TyShawn, a Business Analytics grad student at Delaware. I like problems where the answer is a choice, not a chart dump. This site is my portfolio of live decision services from the course.",
 
   /**
    * Your GitHub repo URL. The course platform reads this from /api/health to

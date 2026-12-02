@@ -84,7 +84,11 @@ export default async function CausalityPage() {
       </section>
 
       <section className="mt-10">
-        <h2 className="text-2xl font-bold">The evidence</h2>
+        <h2 className="text-2xl font-bold">
+          {answer.causal
+            ? `Evidence: changing ${ctx.xLabel} would change ${ctx.yLabel}`
+            : `Evidence: changing ${ctx.xLabel} would not change ${ctx.yLabel}`}
+        </h2>
         <StratifiedComparison
           summary={summary}
           x0={String(ctx.x0)}

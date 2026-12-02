@@ -39,18 +39,21 @@ export default async function ReasoningPage() {
     );
   }
 
+  const syllogismTitle = syllogism
+    ? `Latest verdict: ${String(syllogism.answer.verdict)}${
+        typeof syllogism.answer.fallacy === "string" ? ` (${syllogism.answer.fallacy})` : ""
+      }`
+    : "Reasoning & Uncertainty";
+
   return (
     <main className="mx-auto max-w-3xl px-6 py-14">
       <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent">
         Lane 2 · Live Decision Service
       </p>
-      <h1 className="mt-3 text-4xl font-bold">My Reasoning &amp; Uncertainty Service</h1>
+      <h1 className="mt-3 text-4xl font-bold tracking-tight">{syllogismTitle}</h1>
       <p className="mt-4 max-w-prose text-muted">
-        This service solves logic and probability problems and shows how it got each answer.
-      </p>
-      <p className="mt-2 max-w-prose text-muted">
-        Below is the last problem my API solved for each type. All the numbers come from my
-        API&apos;s real answers.
+        Three tools in one place: check an argument, update odds after a test, and read a simple
+        bet. Numbers below are from the last live API answer for each type.
       </p>
 
       {/* ── Latest syllogism audit ─────────────────────────────────────── */}

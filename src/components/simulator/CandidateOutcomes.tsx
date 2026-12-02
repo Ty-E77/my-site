@@ -70,12 +70,9 @@ export function CandidateOutcomes({
         <span>dashed line: the {money(buyIn)} buy-in</span>
         <span>{money(Math.exp(hi))}</span>
       </div>
-      <figcaption className="mt-3 text-sm text-muted">
-        Each row is one candidate stake, simulated thousands of times. The thin bar covers the middle
-        90% of simulated investors, the thick bar the middle 50%, and the dark tick is the typical
-        investor (the median). The recommended stake is the row whose tick sits farthest to the
-        right. Larger stakes stretch the bars wider in both directions: a few investors do very well,
-        and the typical one does worse.
+      <figcaption className="mt-3 text-sm font-medium text-ink">
+        Recommended: stake {Math.round(recommended * 100)}% each year (dark tick farthest right).
+        Thin bar = middle 90% of paths; thick bar = middle 50%.
       </figcaption>
     </figure>
   );

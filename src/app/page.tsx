@@ -4,8 +4,7 @@ import { Guestbook } from "@/components/Guestbook";
 
 /**
  * Your home page. It's already personalized: everything here reads from
- * src/profile.ts. The "portfolio of decision services" section below is the
- * scaffold the course expects: each lane's challenge fills in one slot.
+ * src/profile.ts. The portfolio section lists live decision services.
  */
 
 const SERVICES = [
@@ -13,44 +12,41 @@ const SERVICES = [
     lane: 2,
     title: "Reasoning & Uncertainty",
     href: "/reasoning",
-    blurb: "Audits syllogisms, updates on base rates, reads Bernoulli businesses.",
+    blurb: "Checks arguments, updates odds after a test, and reads simple bet payoffs.",
   },
   {
     lane: 3,
     title: "Decision Simulator",
     href: "/simulator",
-    blurb: "Simulates investment games and recommends the growth-optimal stake.",
+    blurb: "Picks the yearly stake that leaves the typical investor with the most money.",
   },
   {
     lane: 4,
     title: "Causality Audit",
     href: "/causality",
-    blurb: "Tells forks from pipes from colliders, and when to stratify.",
+    blurb: "Says whether a pattern is a real cause, and whether to split the data.",
   },
   {
     lane: 5,
-    title: "Capstone: Live Decision Service",
+    title: "Capstone: pricing report",
     href: "/capstone",
-    blurb: "A full advocacy report on a real decision domain, backed by data.",
+    blurb: "Tells the product team to charge $19 a month so profit stays above the floor.",
   },
 ];
 
 export default function HomePage() {
   return (
     <main className="mx-auto max-w-3xl px-6 py-14">
-      {/* ── Hero ─────────────────────────────────────────────────────── */}
       <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent">
         {profile.tagline}
       </p>
-      <h1 className="mt-3 text-5xl font-bold">{profile.displayName}</h1>
+      <h1 className="mt-3 text-5xl font-bold tracking-tight">{profile.displayName}</h1>
       <p className="mt-5 max-w-prose text-lg text-muted">{profile.bio}</p>
 
-      {/* ── Portfolio of decision services ───────────────────────────── */}
       <section className="mt-14">
-        <h2 className="text-2xl font-bold">A portfolio of decision services</h2>
+        <h2 className="text-2xl font-bold tracking-tight">Live decision services</h2>
         <p className="mt-2 max-w-prose text-muted">
-          Over the semester this site grows one live decision service per lane. Here&apos;s
-          what&apos;s coming:
+          Four live decision services, one per lane.
         </p>
         <ul className="mt-6 grid gap-4 sm:grid-cols-2">
           {SERVICES.map((s) => (
@@ -69,9 +65,8 @@ export default function HomePage() {
         </ul>
       </section>
 
-      {/* ── Guestbook: the live database round-trip ──────────────────── */}
       <section className="mt-14">
-        <h2 className="text-2xl font-bold">Guestbook</h2>
+        <h2 className="text-2xl font-bold tracking-tight">Guestbook</h2>
         <p className="mt-2 max-w-prose text-muted">
           Signed entries live in my own database: proof this site does a real round-trip.
         </p>

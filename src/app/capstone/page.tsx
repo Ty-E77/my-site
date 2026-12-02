@@ -88,15 +88,22 @@ function HistoryChart({ probe }: { probe: CapstoneProbe }) {
   const innerH = H - pad.t - pad.b;
   const groupW = innerW / prices.length;
 
+  const dayCounts = prices.map((p) => rows.filter((r) => r.price === p).length);
+  const title =
+    prices.length >= 2
+      ? `$${prices[0]} has ${dayCounts[0]} days of history; $${prices[1]} only ${dayCounts[1]}`
+      : "Past days of signups by price";
+
   return (
     <div data-capstone="all-data-chart" data-points={rows.length}>
+      <h3 className="mb-3 text-base font-bold tracking-tight text-ink sm:text-lg">{title}</h3>
       <div className="overflow-x-auto">
         <svg
           viewBox={`0 0 ${W} ${H}`}
           width="100%"
           className="min-w-[280px]"
           role="img"
-          aria-label="Past days of signups by price"
+          aria-label={title}
         >
           {yTicks.map((tick) => {
             const y = pad.t + innerH * (1 - tick / maxY);
@@ -253,15 +260,30 @@ function OutcomeChart({
     floorLabelAnchor === "start" ? floorX + 6 : floorLabelAnchor === "end" ? floorX - 6 : floorX;
   const shortfallMidX = pad.l + Math.max(0, floorX - pad.l) / 2;
 
+  const underLimit = probe.candidates.filter(
+    (c) => (outcomes[c.id]?.chanceShort ?? 1) <= probe.limit.maxChance
+  );
+  const pick =
+    underLimit.sort(
+      (a, b) => (outcomes[b.id]?.typical ?? 0) - (outcomes[a.id]?.typical ?? 0)
+    )[0] ?? probe.candidates[0];
+  const pickOut = outcomes[pick.id];
+  const chartTitle = `Charge ${pick.label}: fewer months fall short of ${money(probe.limit.atLeast)}`;
+
   return (
     <div data-capstone="outcome-chart">
+      <h3 className="mb-3 text-base font-bold tracking-tight text-ink sm:text-lg">{chartTitle}</h3>
+      <p className="mb-3 text-sm text-muted">
+        Typical month about {money(pickOut.typical)}; about{" "}
+        {Math.round(pickOut.chanceShort * 100)} months in 100 miss the floor.
+      </p>
       <div className="overflow-x-auto">
         <svg
           viewBox={`0 0 ${W} ${H}`}
           width="100%"
           className="min-w-[280px]"
           role="img"
-          aria-label="Simulated results for each price"
+          aria-label={chartTitle}
         >
           {/* Region labels sit on the chart: shortfall on the left, floor on the dashed line. */}
           <text
@@ -556,12 +578,11 @@ export default async function CapstonePage() {
         Lane 5, capstone report
       </p>
       <h1 className="mt-3 text-4xl font-bold tracking-tight text-ink sm:text-5xl">
-        Pricing decision for {reader}
+        Charge {chosen.label}
       </h1>
       <p className="mt-4 max-w-prose text-muted">
-        This report is for {reader}. You need to pick next month&apos;s subscription price (
-        {chosen.label} or {other.label}) and stay above {money(probe.limit.atLeast)} in profit most
-        months. {probe.limit.plain}
+        A report for {reader}: pick {chosen.label} or {other.label}, and keep monthly profit at or
+        above {money(probe.limit.atLeast)} at least {100 - allowShortIn100} months in 100.
       </p>
 
       {/* 1. What should I do? */}
@@ -601,17 +622,10 @@ export default async function CapstonePage() {
           Why not the other option?
         </h2>
         <p className="mt-3 max-w-prose text-muted">
-          {other.label} looks a little richer on a typical month ({money(otherOut.typical)} vs{" "}
-          {money(chosenOut.typical)}), but it falls short of {money(probe.limit.atLeast)} about{" "}
-          {otherShortIn100} months in 100. That is above your limit of {allowShortIn100} in 100.
-          Choosing {chosen.label} means giving up that higher typical profit to avoid missing the
-          floor that often.
-        </p>
-        <p className="mt-3 max-w-prose text-muted">
-          Each row is one price. The bars show how often a simulated month landed in that band of
-          profit. The dashed red line is your floor of {money(probe.limit.atLeast)}. More mass left
-          of that line means falling short more often. The solid tick is that price&apos;s typical
-          month.
+          {other.label} has a higher typical month ({money(otherOut.typical)} vs{" "}
+          {money(chosenOut.typical)}), but it misses the floor about {otherShortIn100} months in 100.
+          Your limit is {allowShortIn100} in 100. You give up a bit of typical profit to avoid that
+          miss rate. Dashed red line = floor; solid tick = typical month.
         </p>
         <div className="mt-4 rounded-lg border border-line bg-surface p-4 text-ink">
           <OutcomeChart probe={probe} results={sim} outcomes={answer.outcomes} />
@@ -694,39 +708,17 @@ export default async function CapstonePage() {
         <h2 className="border-l-4 border-accent pl-3 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
           Where do these numbers come from?
         </h2>
-        <p className="mt-3 max-w-prose text-muted">{probe.scenario.narrative}</p>
         <p className="mt-3 max-w-prose text-muted">
-          The choice is between {probe.candidates.map((c) => c.label).join(" and ")}. Profit per
-          signup is the price minus the {money(Number(probe.scenario.params.unitCost))} cost to serve
-          that subscriber for the month.
+          Past signup days at each price, then a recipe that turns those averages into 10,000
+          possible months. Profit per signup is price minus{" "}
+          {money(Number(probe.scenario.params.unitCost))}.
         </p>
-        <ul className="mt-4 space-y-2 text-sm">
-          {probe.candidates.map((c, i) => (
-            <li key={c.id} className="flex items-center gap-2">
-              <span
-                className="inline-block h-2.5 w-2.5 rounded-full"
-                style={{ background: priceColor(i) }}
-                aria-hidden
-              />
-              <span className="font-semibold" style={{ color: priceColor(i) }}>
-                {c.label}
-              </span>
-              <span className="text-muted">({c.id})</span>
-              {c.id === answer.action ? (
-                <span className="rounded bg-accent/15 px-1.5 py-0.5 text-xs font-semibold text-accent">
-                  recommended
-                </span>
-              ) : null}
-            </li>
-          ))}
-        </ul>
 
         <h3 className="mt-10 text-xl font-bold tracking-tight text-ink">The history</h3>
         <p className="mt-3 max-w-prose text-muted">
-          Past days at {chosen.label} are plentiful
-          {chosenDays != null ? ` (${chosenDays} days)` : ""}. Days at {other.label} are sparse
-          {otherDays != null ? ` (only ${otherDays} days)` : ""}, so that higher price&apos;s average
-          is still shaky. Every past day is one dot below, grouped by price.
+          {chosen.label} has{chosenDays != null ? ` ${chosenDays}` : " many"} past days.{" "}
+          {other.label} has{otherDays != null ? ` only ${otherDays}` : " few"}, so its average is
+          still shaky. Each dot is one past day.
         </p>
         <div className="mt-4 rounded-lg border border-line bg-surface p-4 text-ink">
           <HistoryChart probe={probe} />
